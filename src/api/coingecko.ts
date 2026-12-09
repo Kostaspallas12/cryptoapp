@@ -1,7 +1,6 @@
 import type { Candle, CoinDetail, GlobalData, MarketCoin, TrendingCoin } from '../types';
 
 const BASE = 'https://api.coingecko.com/api/v3';
-const KEY = import.meta.env.VITE_COINGECKO_API_KEY as string | undefined;
 
 export class HttpError extends Error {
   constructor(public status: number) {
@@ -9,7 +8,7 @@ export class HttpError extends Error {
   }
 }
 
-/* The demo key allows ~30 requests/minute shared by every visitor, so every
+/* The keyless public API has a small per-visitor rate limit, so every
    response is cached in localStorage. Fresh cache → no request at all.
    Request failed (rate limit, offline) → serve the stale copy (up to 24h). */
 const STALE_MAX = 24 * 3600_000;
@@ -39,7 +38,7 @@ function writeCache(path: string, data: unknown) {
 async function request<T>(path: string, attempt = 0): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(`${BASE}${path}`, { headers: KEY ? { 'x-cg-demo-api-key': KEY } : {} });
+    res = await fetch(`${BASE}${path}`);
   } catch (e) {
     // A 429 without CORS headers surfaces as a network TypeError
     if (attempt < 2) {

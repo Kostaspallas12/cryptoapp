@@ -56,4 +56,4 @@ npm install
 npm run dev
 ```
 
-Optional: copy `.env.example` to `.env.local` and add a CoinGecko demo API key for higher rate limits.
+No API keys are needed in the browser. The GitHub Actions market job can use an optional `COINGECKO_API_KEY` repository secret for higher limits.
